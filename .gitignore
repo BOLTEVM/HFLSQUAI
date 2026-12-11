@@ -1,0 +1,42 @@
+# Build output
+artifacts/
+cache/
+cache_forge/
+out/
+typechain-types/
+node_modules/
+dist/
+coverage/
+broadcast/
+
+# Secrets: never commit a signing key, mnemonic, keyfile or token, wherever it was saved
+.env
+.env.*
+!.env.example
+*.env
+*.key
+*.pem
+*.p12
+*.pfx
+*.keystore
+*keystore*
+*.mnemonic
+*mnemonic*
+*seed.txt
+*private*key*
+secrets/
+.secrets/
+wallet*.json
+*wallet*.json.enc
+
+# Local tooling and scratch
+.DS_Store
+Thumbs.db
+*.log
+*.local
+.claude/
+.vscode/
+.idea/
+
+# forge-std is cloned by `npm run setup:forge` (a SHA-1 repo cannot be a submodule of this SHA-256 repo)
+lib/forge-std/

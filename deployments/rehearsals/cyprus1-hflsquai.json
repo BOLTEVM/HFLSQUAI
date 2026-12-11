@@ -1,0 +1,98 @@
+{
+  "schema": "circleswap.hflsquai-cyprus1-rehearsal.v1",
+  "generatedAt": "2026-12-10T22:57:21.804Z",
+  "broadcast": false,
+  "publicWalletRequests": 0,
+  "configuration": {
+    "network": "cyprus1",
+    "chainId": 9,
+    "rpc": "https://rpc.quai.network/cyprus1",
+    "deployer": "0x005c0faa361AE7c4A473343EF24bAe4d1379E638",
+    "owner": "0x005c0faa361AE7c4A473343EF24bAe4d1379E638",
+    "facilitator": "0x005c0faa361AE7c4A473343EF24bAe4d1379E638",
+    "wquai": "0x006C3e2AaAE5DB1bCd11A1a097cE572312EADdBB",
+    "withdrawalDelaySeconds": "86400",
+    "seedWei": "1000000000000",
+    "ownershipHandoffRequired": false
+  },
+  "livePreflight": {
+    "blockNumber": 11564576,
+    "deployerBalanceWei": "363351440992418322664",
+    "deployerPendingNonce": 496,
+    "wquaiCodeSha256": "584cf0056d37b3862842ffd338f621a32be34ac9eb5161da9f8ce5094bb66b75",
+    "wquaiDecimals": 18,
+    "estimates": {
+      "danteStrategy": {
+        "status": "quoted",
+        "gasEstimate": "1163905",
+        "gasLimit": "3491715",
+        "gasPrice": "42452668785985",
+        "maxFeeWei": "148232620390055614275",
+        "valueWei": "0",
+        "nonce": 496,
+        "predictedAddress": "0x000b4506d321619f3c25441DBbB8ba5c56b34Ce6",
+        "dataSha256": "ab7f63c35fc296d1201605097b4d69be7c8408e47506b5d908afc5e1ac4349ea",
+        "accessListEntries": 0
+      },
+      "liquidStaking": {
+        "status": "projected",
+        "projectedGasEstimate": "4291731",
+        "projectedGasLimit": "12875193",
+        "projectedMaxFeeWei": "546586303984632570105",
+        "valueWei": "1000000000000"
+      },
+      "bindDante": {
+        "status": "deferred",
+        "reason": "Exact simulation occurs after its target contract exists."
+      }
+    },
+    "pricedWorstCaseWei": "694818925374688184380",
+    "deployerBalanceCoversPricedWorstCase": false,
+    "pricedShortfallWei": "331467484382269861716",
+    "pricedAmountCoversOnlyQuotedAndProjectedSteps": true,
+    "exactSimulationDeferredFor": [
+      "liquidStaking",
+      "bindDante"
+    ]
+  },
+  "inMemoryRehearsal": {
+    "status": "passed",
+    "execution": "Hardhat in-memory EVM only; live WQUAI runtime with empty local storage; no public chain state changed",
+    "quaiReceiptZoneCheck": "Disabled only for local Hardhat receipts; retained for the live Cyprus-1 quote",
+    "steps": {
+      "danteStrategy": {
+        "done": true,
+        "localTxHash": "0x5091cb4d696614160d531d7cc79b53e66013ca3aeb8bd0733e3f4fc666aaf376",
+        "localAddress": "0x5099e6984eFb6F243b4B9a9867717A3be5A21616"
+      },
+      "liquidStaking": {
+        "done": true,
+        "localTxHash": "0x1b9664928989a71f2128068ad99cd21ec9bdc955f8af40850f392f7da3e466e9",
+        "localAddress": "0x737485A37515b41589EAf91b9261340EE1DccaE4"
+      },
+      "bindDante": {
+        "done": true,
+        "localTxHash": "0xa000a1f45f61e0232c0679f8b9e4f29d3b44f270bdcb5bf309bb4378a77070fb"
+      }
+    },
+    "addresses": {
+      "DANTE_STRATEGY": "0x5099e6984eFb6F243b4B9a9867717A3be5A21616",
+      "LIQUID_STAKING": "0x737485A37515b41589EAf91b9261340EE1DccaE4",
+      "HFLSQUAI": "0xa0226592927C9C15074B605b17884ac04f26E4CB"
+    },
+    "ownershipAccepted": false,
+    "resumeVerifiedWithoutRedeployment": true,
+    "investRevenueAndDivestPassed": true,
+    "finalManagedAssetsWei": "1000001000000000000"
+  },
+  "warnings": [
+    "Owner equals the deployment EOA. Use a reviewed production multisig or explicitly approve this risk.",
+    "Facilitator equals the deployment EOA. Configure the reviewed Dante facilitator before funding revenue.",
+    "Deployer balance is 331467484382269861716 wei below the quoted-plus-projected worst case, which still excludes the deferred binding call."
+  ],
+  "limitations": [
+    "Dependent public steps are projected or deferred until their target contracts exist; the complete flow is rehearsed only in memory.",
+    "This is not an independent audit, a production deployment, an explorer verification, or evidence of future yield.",
+    "Local addresses and transaction hashes must never be copied into the Cyprus-1 deployment registry."
+  ]
+}

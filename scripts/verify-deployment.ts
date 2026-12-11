@@ -1,0 +1,30 @@
+/** Read-only check of a recorded deployment: node reads only, nothing is signed. Usage: verify-deployment.ts <network> */
+import * as fs from "fs";
+import { Interface, getAddress } from "quais";
+import { ARTIFACTS } from "../src/generated/artifacts";
+import { matchCode } from "../src/deploy/code";
+const net = process.argv[2] ?? "mainnet";
+const RPC = net === "mainnet" ? "https://rpc.quai.network/cyprus1" : "https://orchard.rpc.quai.network/cyprus1";
+const d = JSON.parse(fs.readFileSync(`deployments/${net}.hflsquai-staking.json`, "utf8"));
+const rpc = async (method: string, params: any[]) => { const r: any = await (await fetch(RPC, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ jsonrpc: "2.0", id: 1, method, params }) })).json(); if (r.error) throw new Error(JSON.stringify(r.error)); return r.result; };
+const view = async (name: keyof typeof ARTIFACTS, to: string, fn: string, a: any[] = []) => { const i = new Interface(ARTIFACTS[name].abi); const r = i.decodeFunctionResult(fn, await rpc("quai_call", [{ to, data: i.encodeFunctionData(fn, a) }, "latest"])); return r.length === 1 ? r[0] : r; };
+const reader = { getCode: (a: string) => rpc("quai_getCode", [a, "latest"]) };
+let bad = 0; const ck = (n: string, ok: boolean, x = "") => { console.log(ok ? "PASS" : "FAIL", n, x); if (!ok) bad++; };
+(async () => {
+  for (const [n, a] of [["DanteQuaiStrategy", d.strategy], ["QuaiLiquidStaking", d.liquidStaking], ["HflsQuai", d.hflsquai]] as const) ck(`code hash ${n}`, (await matchCode(reader, n, a)).state === "ok");
+  ck("name", (await view("HflsQuai", d.hflsquai, "name")) === "Hashference Liquid Staked QUAI");
+  ck("symbol", (await view("HflsQuai", d.hflsquai, "symbol")) === "hflsQUAI");
+  ck("token.vault", getAddress(await view("HflsQuai", d.hflsquai, "vault")) === getAddress(d.liquidStaking));
+  ck("vault.token", getAddress(await view("QuaiLiquidStaking", d.liquidStaking, "hflsQUAI")) === getAddress(d.hflsquai));
+  ck("vault.strategy", getAddress(await view("QuaiLiquidStaking", d.liquidStaking, "strategy")) === getAddress(d.strategy));
+  ck("vault.owner", getAddress(await view("QuaiLiquidStaking", d.liquidStaking, "owner")) === getAddress(d.owner));
+  ck("vault.WQUAI", getAddress(await view("QuaiLiquidStaking", d.liquidStaking, "WQUAI")) === getAddress(d.wquai));
+  ck("vault.withdrawalDelay", String(await view("QuaiLiquidStaking", d.liquidStaking, "withdrawalDelay")) === d.withdrawalDelaySeconds);
+  ck("seed locked", String(await view("HflsQuai", d.hflsquai, "balanceOf", ["0x000000000000000000000000000000000000dEaD"])) === d.seed);
+  ck("strategy.vault", getAddress(await view("DanteQuaiStrategy", d.strategy, "vault")) === getAddress(d.liquidStaking));
+  ck("strategy.facilitator", getAddress(await view("DanteQuaiStrategy", d.strategy, "facilitator")) === getAddress(d.facilitator));
+  const cur = getAddress(await view("DanteQuaiStrategy", d.strategy, "owner")), pend = getAddress(await view("DanteQuaiStrategy", d.strategy, "pendingOwner"));
+  console.log("strategy owner (deployer until accepted):", cur, "| pendingOwner:", pend);
+  ck("handoff pending to production owner", pend === getAddress(d.owner) || cur === getAddress(d.owner));
+  process.exit(bad ? 1 : 0);
+})().catch(e => { console.error(e?.message ?? e); process.exit(1); });

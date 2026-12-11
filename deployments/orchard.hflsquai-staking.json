@@ -1,0 +1,36 @@
+{
+  "network": "orchard",
+  "chainId": 15000,
+  "deployedAt": "2026-12-10T23:23:18.392Z",
+  "deployer": "0x00550fc22Fc96542eE0a55d19bE1CCb685D038aA",
+  "owner": "0x00550fc22Fc96542eE0a55d19bE1CCb685D038aA",
+  "facilitator": "0x00550fc22Fc96542eE0a55d19bE1CCb685D038aA",
+  "wquai": "0x00283B85E4f953D6340348dd56d02e1103Dce3E0",
+  "withdrawalDelaySeconds": "86400",
+  "seed": "1000000000000",
+  "strategy": "0x005db19BE8A55CfE711c2Ed81C9f78A2E87317a7",
+  "liquidStaking": "0x001d5acA49D36Ff14F6c3E2B9b6513981BD06eD7",
+  "hflsquai": "0x002686162A094509715c999f2Ec1120520937EDF",
+  "steps": {
+    "danteStrategy": {
+      "done": true,
+      "txHash": "0x00410040dd715957349bd95538fbb1bdd6f6d94d7f522861b0b9471017c95b53",
+      "blockNumber": 8479655,
+      "gasUsed": "879222",
+      "address": "0x005db19BE8A55CfE711c2Ed81C9f78A2E87317a7"
+    },
+    "liquidStaking": {
+      "done": true,
+      "txHash": "0x0058002065bfd2f0a58cb7f49a25d8d28e2f84fabcfdf9b81293e1d91b7b3ee0",
+      "blockNumber": 8479666,
+      "gasUsed": "3790990",
+      "address": "0x001d5acA49D36Ff14F6c3E2B9b6513981BD06eD7"
+    },
+    "bindDante": {
+      "done": true,
+      "txHash": "0x006d007d3bc16fe36f96643f0d240d1d56bb418038908f31a041c94a72c5066d",
+      "blockNumber": 8479670,
+      "gasUsed": "50705"
+    }
+  }
+}
